@@ -1,0 +1,21 @@
+{
+  "name": "rydhm",
+  "version": "0.1.0",
+  "description": "Set up a Rydhm Guide from Claude Code: the Rydhm tools (npx @rydhm/cli mcp, signed in through your OS keychain, never a key in a file), the rydhm-guide skill, and /rydhm:setup and /rydhm:review. Nothing goes live until you approve it in Rydhm.",
+  "author": {
+    "name": "Rydhm",
+    "url": "https://rydhm.ai"
+  },
+  "homepage": "https://docs.rydhm.ai/engine/set-up-with-your-ai-agent",
+  "license": "MIT",
+  "keywords": ["rydhm", "onboarding", "product-tour", "walkthroughs", "mcp"],
+  "network": {
+    "hosts": ["api.rydhm.ai", "app.rydhm.ai", "api-staging.rydhm.ai", "staging.rydhm.ai", "registry.npmjs.org"]
+  },
+  "mcpServers": {
+    "rydhm": {
+      "command": "npx",
+      "args": ["-y", "@rydhm/cli@0.1.0", "mcp", "--agent", "claude-code"]
+    }
+  }
+}

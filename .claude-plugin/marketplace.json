@@ -1,0 +1,21 @@
+{
+  "name": "rydhm",
+  "owner": {
+    "name": "Rydhm",
+    "url": "https://rydhm.ai"
+  },
+  "metadata": {
+    "description": "Rydhm's plugins for Claude Code.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "rydhm",
+      "source": "./",
+      "description": "Set up a Rydhm Guide from Claude Code: tools, the rydhm-guide skill, /rydhm:setup and /rydhm:review. Nothing goes live until you approve it in Rydhm.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "homepage": "https://docs.rydhm.ai/engine/set-up-with-your-ai-agent"
+    }
+  ]
+}
