@@ -10,7 +10,7 @@
   "license": "MIT",
   "keywords": ["rydhm", "onboarding", "product-tour", "walkthroughs", "mcp"],
   "network": {
-    "hosts": ["api.rydhm.ai", "app.rydhm.ai", "api-staging.rydhm.ai", "staging.rydhm.ai", "registry.npmjs.org"]
+    "hosts": ["api.rydhm.ai", "app.rydhm.ai", "registry.npmjs.org"]
   },
   "mcpServers": {
     "rydhm": {
