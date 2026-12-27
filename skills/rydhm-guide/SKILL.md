@@ -15,10 +15,10 @@ anything on, and you must not try.
 The Rydhm tools come from the `rydhm` MCP server. If you don't have tools such as `list_guides` or
 `get_setup_status`:
 
-1. Run `npx -y @rydhm/cli@0.1.0 login` (add `--api <address>` only if the person gives you another Rydhm
+1. Run `npx -y @rydhm/cli@0.2.1 login` (add `--api <address>` only if the person gives you another Rydhm
    address). It shows a code and opens the person's browser. Tell them: "Check the
    code matches, choose **Look and draft changes**, and press **Connect**." Wait for the command to finish.
-2. Run `npx -y @rydhm/cli@0.1.0 mcp add` (with the same `--api`), then ask the person to reload the
+2. Run `npx -y @rydhm/cli@0.2.1 mcp add` (with the same `--api`), then ask the person to reload the
    tools or restart the agent if they don't appear.
 3. If you only see a tool called `rydhm_sign_in`, call it and show the person the link and the code it
    returns.
@@ -33,7 +33,8 @@ key ever goes into `.mcp.json`, `config.toml`, `.env`, the code or a commit.
    `job_id` until it is done.
 2. Call `get_setup_status` with the `guide_id`. Each step has a `state` and a `next` (the tool to
    call, its arguments, and what to tell the person). Work through the steps in order and call it
-   again after each one. When it says to tell the person something, tell them in plain words.
+   again after each one. When it says to tell the person something, tell them in plain words. Rydhm's
+   own screens call a walkthrough a **step-by-step tour**: say that to the person.
 
 ## 2. Read the app before you write anything
 
@@ -53,18 +54,18 @@ key ever goes into `.mcp.json`, `config.toml`, `.env`, the code or a commit.
   `[data-rydhm="invite-button"]`. Never point at generated class names.
 - `upsert_feature` for features the Guide should nudge people to try, and `draft_announcement` for
   "what's new" cards.
-- `set_jobs` for the hello message and the must-do checklist. Who gets the "Help from your team"
-  email is a sensitive change: it becomes a proposal an admin approves.
+- `set_jobs` for the hello message and the must-do checklist. Who gets the email with the questions the
+  Guide can't answer is a sensitive change: it becomes a proposal an admin approves.
 - Anything that changes where data goes or what the Guide is told (team email recipients, allowed
   websites, a website key, a webhook, the persona, signed-in users only) goes through
   `propose_sensitive_change`. Explain why in `reason`.
 - Walkthroughs can also live in the repo as `rydhm/guide.yaml`:
-  `npx -y @rydhm/cli@0.1.0 pull`, edit, `npx -y @rydhm/cli@0.1.0 validate`, `npx -y @rydhm/cli@0.1.0 push`.
+  `npx -y @rydhm/cli@0.2.1 pull`, edit, `npx -y @rydhm/cli@0.2.1 validate`, `npx -y @rydhm/cli@0.2.1 push`.
 
 ## 4. Install the Guide in the code
 
 1. Call `get_install_snippet` with the `guide_id` (and `framework`: `next`, `react`, `html`, `npm`).
-   Or run `npx -y @rydhm/cli@0.1.0 init`, which prints exactly where each piece goes for this app.
+   Or run `npx -y @rydhm/cli@0.2.1 init`, which prints exactly where each piece goes for this app.
 2. Add the script tag (or `@rydhm/web`) with the **publishable** key `rydhm_pk_…`. It is public by
    design. A secret key `rydhm_live_…` must never be in front-end code.
 3. Add signed `identify()`:
@@ -73,12 +74,12 @@ key ever goes into `.mcp.json`, `config.toml`, `.env`, the code or a commit.
    - In the browser, fetch that route and call `Rydhm('identify', me)`.
    - The secret is read from the server's environment, `process.env.RYDHM_ENGINE_USER_SECRET`. Never
      ask the person for it, never write its value anywhere, never put it in a `NEXT_PUBLIC_` or
-     `VITE_` variable. Tell the person to copy it from Rydhm (the Guide's **Settings → Signed-in
-     users**) into their server's environment themselves.
+     `VITE_` variable. Tell the person where it is: an admin makes it in Rydhm (**Developers › Keys ›
+     Signed users**), sees it once, and puts it into the server's environment themselves.
 4. Where a user finishes a feature, add `rydhm.used('<feature key>')` (or `Rydhm('used', '<key>')` with
    the script tag), using the keys you drafted with `upsert_feature`.
 5. If the site has a Content-Security-Policy, add the hosts from `get_install_snippet`'s `cspHosts`.
-6. Run `npx -y @rydhm/cli@0.1.0 doctor --url <the local address>` and fix every red line. It also
+6. Run `npx -y @rydhm/cli@0.2.1 doctor --url <the local address>` and fix every red line. It also
    fails if a secret key or the signing secret is anywhere in the repo or the built bundle.
 
 ## 5. Test before asking for approval
@@ -91,7 +92,7 @@ key ever goes into `.mcp.json`, `config.toml`, `.env`, the code or a commit.
 ## 6. Ask for approval, then open a pull request
 
 1. Call `request_go_live` (with a short `note` of what you drafted). It returns an `approvalUrl`.
-   Give that link to the person: "Open this to review and turn on: <link>". They tick any findings
+   Give that link to the person: "Open this to review and turn on: <link>". They check the box of each finding
    and press **Approve and turn on** in Rydhm. You never approve, and you never tell them a change is
    live before they have done so.
 2. Put the code changes (script, identify route, `data-rydhm` anchors, `rydhm.used()` calls,

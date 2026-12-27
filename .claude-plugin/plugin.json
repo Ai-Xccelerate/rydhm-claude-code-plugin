@@ -1,6 +1,6 @@
 {
   "name": "rydhm",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "description": "Set up a Rydhm Guide from Claude Code: the Rydhm tools (npx @rydhm/cli mcp, signed in through your OS keychain, never a key in a file), the rydhm-guide skill, and /rydhm:setup and /rydhm:review. Nothing goes live until you approve it in Rydhm.",
   "author": {
     "name": "Rydhm",
@@ -15,7 +15,7 @@
   "mcpServers": {
     "rydhm": {
       "command": "npx",
-      "args": ["-y", "@rydhm/cli@0.1.0", "mcp", "--agent", "claude-code"]
+      "args": ["-y", "@rydhm/cli@0.2.1", "mcp", "--agent", "claude-code"]
     }
   }
 }

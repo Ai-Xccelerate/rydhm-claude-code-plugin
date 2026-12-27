@@ -7,14 +7,14 @@ Set up a Rydhm Guide for the web app in this repository, following the `rydhm-gu
 
 What the person asked for (may be empty): $ARGUMENTS
 
-1. If the Rydhm tools are missing, connect first (skill §0): `npx -y @rydhm/cli@0.1.0 login`, and tell the
+1. If the Rydhm tools are missing, connect first (skill §0): `npx -y @rydhm/cli@0.2.1 login`, and tell the
    person to check the code and press **Connect** in their browser. If only `rydhm_sign_in` is listed,
    call it and show them the link and the code.
 2. `list_guides`, then `get_setup_status`, and follow each step's `next`.
 3. Read the routes and the labels on screen, then draft walkthroughs, page targets (with
    `data-rydhm` anchors in the code), features and announcements through the tools.
 4. Install the script with the publishable key and signed `identify()` (the secret only in a server
-   environment variable), add `rydhm.used()` calls, and run `npx -y @rydhm/cli@0.1.0 doctor`.
+   environment variable), add `rydhm.used()` calls, and run `npx -y @rydhm/cli@0.2.1 doctor`.
 5. Test with `check_walkthrough` and `ask_guide`, fix what fails.
 6. Call `request_go_live` and give the person the approval link. Put the code on a new branch and open a
    pull request; never push to the default branch.
