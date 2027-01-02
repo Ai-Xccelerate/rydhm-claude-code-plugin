@@ -15,10 +15,10 @@ anything on, and you must not try.
 The Rydhm tools come from the `rydhm` MCP server. If you don't have tools such as `list_guides` or
 `get_setup_status`:
 
-1. Run `npx -y @rydhm/cli@0.2.2 login` (add `--api <address>` only if the person gives you another Rydhm
+1. Run `npx -y @rydhm/cli@0.2.3 login` (add `--api <address>` only if the person gives you another Rydhm
    address). It shows a code and opens the person's browser. Tell them: "Check the
    code matches, choose **Look and draft changes**, and press **Connect**." Wait for the command to finish.
-2. Run `npx -y @rydhm/cli@0.2.2 mcp add` (with the same `--api`), then ask the person to reload the
+2. Run `npx -y @rydhm/cli@0.2.3 mcp add` (with the same `--api`), then ask the person to reload the
    tools or restart the agent if they don't appear.
 3. If you only see a tool called `rydhm_sign_in`, call it and show the person the link and the code it
    returns.
@@ -60,12 +60,12 @@ key ever goes into `.mcp.json`, `config.toml`, `.env`, the code or a commit.
   websites, a website key, a webhook, the persona, signed-in users only) goes through
   `propose_sensitive_change`. Explain why in `reason`.
 - Walkthroughs can also live in the repo as `rydhm/guide.yaml`:
-  `npx -y @rydhm/cli@0.2.2 pull`, edit, `npx -y @rydhm/cli@0.2.2 validate`, `npx -y @rydhm/cli@0.2.2 push`.
+  `npx -y @rydhm/cli@0.2.3 pull`, edit, `npx -y @rydhm/cli@0.2.3 validate`, `npx -y @rydhm/cli@0.2.3 push`.
 
 ## 4. Install the Guide in the code
 
 1. Call `get_install_snippet` with the `guide_id` (and `framework`: `next`, `react`, `html`, `npm`).
-   Or run `npx -y @rydhm/cli@0.2.2 init`, which prints exactly where each piece goes for this app.
+   Or run `npx -y @rydhm/cli@0.2.3 init`, which prints exactly where each piece goes for this app.
 2. Add the script tag (or `@rydhm/web`) with the **publishable** key `rydhm_pk_…`. It is public by
    design. A secret key `rydhm_live_…` must never be in front-end code.
 3. Add signed `identify()`:
@@ -79,7 +79,7 @@ key ever goes into `.mcp.json`, `config.toml`, `.env`, the code or a commit.
 4. Where a user finishes a feature, add `rydhm.used('<feature key>')` (or `Rydhm('used', '<key>')` with
    the script tag), using the keys you drafted with `upsert_feature`.
 5. If the site has a Content-Security-Policy, add the hosts from `get_install_snippet`'s `cspHosts`.
-6. Run `npx -y @rydhm/cli@0.2.2 doctor --url <the local address>` and fix every red line. It also
+6. Run `npx -y @rydhm/cli@0.2.3 doctor --url <the local address>` and fix every red line. It also
    fails if a secret key or the signing secret is anywhere in the repo or the built bundle.
 
 ## 5. Test before asking for approval
